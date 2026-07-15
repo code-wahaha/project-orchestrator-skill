@@ -135,7 +135,7 @@ project-orchestrator-skill/
 │       ├── agents/openai.yaml
 │       ├── references/
 │       ├── scripts/
-│       └── templates/
+│       └── assets/templates/
 ├── adapters/
 │   ├── codex/
 │   ├── claude-code/
@@ -146,6 +146,7 @@ project-orchestrator-skill/
 │   ├── cline/
 │   └── generic/
 ├── evals/
+├── tests/
 └── docs/
 ```
 

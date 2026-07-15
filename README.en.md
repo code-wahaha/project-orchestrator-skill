@@ -4,7 +4,7 @@
 
 > Turn a rough idea—or a difficult existing codebase—into an agreed plan, a governed implementation, and a verifiable delivery.
 
-[![Status: Design Review](https://img.shields.io/badge/status-design%20review-orange)](docs/superpowers/specs/2026-07-15-project-orchestrator-skill-design.md)
+[![Status: Installable Beta](https://img.shields.io/badge/status-installable%20beta-brightgreen)](skill/project-orchestrator/SKILL.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Agent Neutral](https://img.shields.io/badge/agent-neutral-6f42c1)](#cross-agent-by-design)
 
@@ -54,6 +54,50 @@ It is designed for:
 - legacy codebases, migrations, extensions, and refactors;
 - mini programs, web apps, mobile apps, desktop apps, APIs, services, and automation tools;
 - individuals, agencies, product teams, and multi-client development workflows.
+
+## Quick install
+
+### Ask Codex to install it
+
+Say this in Codex:
+
+```text
+Use skill-installer to install skill/project-orchestrator from the GitHub repository
+code-wahaha/project-orchestrator-skill.
+```
+
+### Use the official Codex installer script
+
+```powershell
+python <CODEX_HOME>/skills/.system/skill-installer/scripts/install-skill-from-github.py `
+  --repo code-wahaha/project-orchestrator-skill `
+  --path skill/project-orchestrator
+```
+
+The default destination is `<CODEX_HOME>/skills/project-orchestrator`. It becomes available on the next Codex turn and can also be invoked explicitly as `$project-orchestrator`.
+
+### Install manually for another agent
+
+1. Download the [`skill/project-orchestrator`](skill/project-orchestrator) folder.
+2. Place it in the target agent’s supported Skills directory; platforms with native Agent Skills can read `SKILL.md` directly.
+3. For platforms that only support project rule files, copy the matching entry from [`adapters/`](adapters) into the location required by that platform.
+4. Start a new turn and use one of the prompts below.
+
+Agent capabilities and rule locations are not identical. Adapters translate only the entry point; the shared `SKILL.md` remains the single source of workflow truth.
+
+## First use
+
+```text
+I have an idea for a mini program that helps restaurants manage memberships.
+Use Project Orchestrator, do not write code yet, and begin with the most important question.
+```
+
+For an existing project:
+
+```text
+Use Project Orchestrator to audit this repository without changing code.
+Explain the current state, risks, and reusable patterns before planning memberships.
+```
 
 ## Two ways to use it
 
@@ -321,7 +365,7 @@ project-orchestrator-skill/
 │       ├── agents/openai.yaml
 │       ├── references/
 │       ├── scripts/
-│       └── templates/
+│       └── assets/templates/
 ├── adapters/
 │   ├── codex/
 │   ├── claude-code/
@@ -332,26 +376,26 @@ project-orchestrator-skill/
 │   ├── cline/
 │   └── generic/
 ├── evals/
+├── tests/
 └── docs/
 ```
 
 The skill itself remains concise. Detailed workflows, templates, adapters, and evaluation fixtures are loaded only when needed.
 
-## Current status
+## Current version
 
-This repository is currently in the **design-review phase**. The product model and implementation boundaries are documented, but the installable `SKILL.md`, adapters, templates, validation scripts, and evaluation suite have not yet been released.
+The installable Beta includes:
 
-Read the full [design specification](docs/superpowers/specs/2026-07-15-project-orchestrator-skill-design.md).
+- a universal core [`SKILL.md`](skill/project-orchestrator/SKILL.md) that passes the official format validator;
+- progressive references for discovery, design and architecture, memory and automation, and governed execution;
+- nine project specification templates;
+- a non-overwriting project-pack initializer;
+- a validator for missing files, placeholder content, and required project-state fields;
+- adapters for Codex, Claude Code, GitHub Copilot, Gemini CLI, Cursor, Windsurf, Cline, and generic rule-based agents;
+- evaluations for a new UI project, an existing project, client-memory isolation, and high-risk automation;
+- ten automated tests covering script behavior, adapter contracts, and evaluation structure.
 
-Planned first release:
-
-- universal core skill;
-- project specification templates;
-- consent-based memory proposal format;
-- per-phase automation profile;
-- adapters for the initial agent set;
-- static validation scripts;
-- representative evaluations for new and existing projects.
+Read the complete [design specification](docs/superpowers/specs/2026-07-15-project-orchestrator-skill-design.md). The Beta focuses on validating question order, specification quality, and cross-agent consistency in real projects; practical feedback will drive the next iterations.
 
 ## What this project will not become
 

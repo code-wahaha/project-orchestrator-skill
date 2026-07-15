@@ -4,7 +4,7 @@
 
 > 把一个模糊想法，或者一个已经变得复杂的旧项目，转化成经过确认的方案、受规则约束的开发过程，以及可以验收的最终交付。
 
-[![状态：设计审阅](https://img.shields.io/badge/%E7%8A%B6%E6%80%81-%E8%AE%BE%E8%AE%A1%E5%AE%A1%E9%98%85-orange)](docs/superpowers/specs/2026-07-15-project-orchestrator-skill-design.md)
+[![状态：可安装 Beta](https://img.shields.io/badge/%E7%8A%B6%E6%80%81-%E5%8F%AF%E5%AE%89%E8%A3%85%20Beta-brightgreen)](skill/project-orchestrator/SKILL.md)
 [![开源协议：MIT](https://img.shields.io/badge/%E5%BC%80%E6%BA%90%E5%8D%8F%E8%AE%AE-MIT-blue.svg)](LICENSE)
 [![跨 Agent](https://img.shields.io/badge/%E6%9E%B6%E6%9E%84-%E8%B7%A8%20Agent-6f42c1)](#跨-agent-设计)
 
@@ -54,6 +54,50 @@ Project Orchestrator 是一套面向 AI 编码 Agent 的、平台无关的项目
 - 遗留项目、系统迁移、功能增加和重构；
 - 小程序、Web、App、桌面程序、API、后端服务和自动化工具；
 - 个人开发者、创业者、外包团队、产品团队和多客户交付场景。
+
+## 快速安装
+
+### 让 Codex 自动安装
+
+在 Codex 中直接说：
+
+```text
+请使用 skill-installer，从 GitHub 仓库 code-wahaha/project-orchestrator-skill
+安装 skill/project-orchestrator。
+```
+
+### 使用 Codex 官方安装脚本
+
+```powershell
+python <CODEX_HOME>/skills/.system/skill-installer/scripts/install-skill-from-github.py `
+  --repo code-wahaha/project-orchestrator-skill `
+  --path skill/project-orchestrator
+```
+
+默认安装到 `<CODEX_HOME>/skills/project-orchestrator`。安装完成后，在下一轮 Codex 对话中即可自动触发，也可以显式使用 `$project-orchestrator`。
+
+### 手动安装到其他 Agent
+
+1. 下载仓库中的 [`skill/project-orchestrator`](skill/project-orchestrator) 文件夹。
+2. 放入目标 Agent 支持的 Skills 目录；支持原生 Agent Skills 的平台直接读取 `SKILL.md`。
+3. 对只支持项目规则文件的平台，从 [`adapters/`](adapters) 复制对应适配文件到项目要求的位置。
+4. 新开一轮对话，并用下面的示例触发。
+
+不同 Agent 的原生能力和规则路径并不完全相同，因此适配器只负责入口差异，核心工作流始终以同一份 `SKILL.md` 为准。
+
+## 第一次使用
+
+```text
+我有个想法，想做一个帮助餐饮店管理会员的小程序。
+请使用项目总控流程，先别写代码，从最重要的问题开始问我。
+```
+
+已有项目可以这样开始：
+
+```text
+请使用项目总控流程先审计这个仓库，不要修改代码。
+梳理现状、风险和可复用部分以后，再规划会员系统怎么增加。
+```
 
 ## 两种使用方式
 
@@ -323,7 +367,7 @@ project-orchestrator-skill/
 │       ├── agents/openai.yaml
 │       ├── references/
 │       ├── scripts/
-│       └── templates/
+│       └── assets/templates/
 ├── adapters/
 │   ├── codex/
 │   ├── claude-code/
@@ -334,26 +378,26 @@ project-orchestrator-skill/
 │   ├── cline/
 │   └── generic/
 ├── evals/
+├── tests/
 └── docs/
 ```
 
 核心 Skill 会保持精简。详细流程、模板、平台适配说明和测试样例只在需要时加载，避免浪费 Agent 上下文。
 
-## 当前进度
+## 当前版本
 
-仓库目前处于**设计审阅阶段**。产品定位和实现边界已经确定，但可安装的 `SKILL.md`、平台适配器、模板、校验脚本和评测套件还没有正式发布。
+当前 Beta 已经可以安装和使用，包含：
 
-查看完整的[设计规格](docs/superpowers/specs/2026-07-15-project-orchestrator-skill-design.md)。
+- 通过官方格式校验的通用核心 [`SKILL.md`](skill/project-orchestrator/SKILL.md)；
+- 动态需求访谈、设计与架构、记忆自动化、受控实施四组按需参考；
+- 9 份项目规格模板；
+- 不覆盖已有文件的规格包初始化脚本；
+- 检查缺失文件、占位内容和项目状态的校验脚本；
+- Codex、Claude Code、GitHub Copilot、Gemini CLI、Cursor、Windsurf、Cline 和通用适配器；
+- 新 UI 项目、已有项目、客户记忆隔离和高风险自动化评测；
+- 10 个自动化测试，覆盖脚本行为、适配器契约和评测结构。
 
-首个版本计划包括：
-
-- 通用核心 Skill；
-- 项目规格模板；
-- 需要用户确认的记忆建议格式；
-- 分阶段自动化配置；
-- 首批 Agent 平台适配器；
-- 静态校验脚本；
-- 新项目和已有项目的代表性评测用例。
+完整设计依据见[设计规格](docs/superpowers/specs/2026-07-15-project-orchestrator-skill-design.md)。Beta 的重点是验证真实项目中的提问顺序、规格质量和跨 Agent 一致性；欢迎用实际项目反馈继续迭代。
 
 ## 它不会变成什么？
 
