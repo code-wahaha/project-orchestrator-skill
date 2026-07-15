@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Orchestrator"
+  short_description: "Guide projects from idea to governed delivery"
+  default_prompt: "Use $project-orchestrator to clarify this project, produce an executable specification, ask for approval, and govern implementation."
