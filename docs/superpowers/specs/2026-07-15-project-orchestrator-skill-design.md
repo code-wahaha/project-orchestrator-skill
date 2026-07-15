@@ -127,6 +127,7 @@ Skill 应根据项目需要生成以下文件，并在项目的 `AGENTS.md` 或�
 ```text
 project-orchestrator-skill/
 ├── README.md
+├── README.en.md
 ├── LICENSE
 ├── skill/
 │   └── project-orchestrator/
@@ -181,7 +182,7 @@ project-orchestrator-skill/
 - Codex、Claude Code、GitHub Copilot、Gemini CLI、Cursor、Windsurf、Cline 和通用 Markdown 适配说明。
 - 项目规格模板、记忆提议模板、自动化配置模板。
 - 静态校验脚本和代表性评测用例。
-- 中英文仓库说明；核心规范保持一份，避免双语版本逻辑漂移。
+- 中文默认首页与独立英文首页；核心规范保持一份，避免双语版本逻辑漂移。
 
 首版不包含：
 
