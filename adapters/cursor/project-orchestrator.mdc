@@ -1,0 +1,16 @@
+---
+description: Govern software projects from discovery through verified delivery
+alwaysApply: true
+---
+
+# Project Orchestrator
+
+Use the shared `project-orchestrator` process for project creation, extension, migration, refactor, and takeover.
+
+Before editing, read `PROJECT_STATE.md`, `DEVELOPMENT_RULES.md`, and every indexed specification. Audit existing code and user changes. Ask one material question at a time during guided or assisted discovery.
+
+Block implementation unless `PROJECT_STATE.md` contains `Execution Approved: yes`.
+
+For each approved milestone: read the project contract, implement, test, self-check against project rules, update decisions and state, and report fresh evidence.
+
+Ask separately before production, payment, destructive data, external messaging, permission, or credential actions.
